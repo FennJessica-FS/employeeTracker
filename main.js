@@ -1,3 +1,5 @@
+//Jessica Fenn | Employee Tracker Application
+
 // Base or super class
 class Employee {
   constructor(name, age) {
@@ -95,22 +97,37 @@ class Main {
     } else {
       emp = new PartTimeEmployee(name, age, payRate, hours);
     }
-
+    // Add to array and display
     this.employees.push(emp);
     this.displayEmployees();
-  }
-
-  // Remove employee by ID
+  } // Remove employee by ID or name
   removeEmployee() {
     console.clear();
     this.displayEmployees();
-    let id = +prompt("Enter ID to remove:");
-    if (isNaN(id) || id < 1 || id > this.employees.length) {
-      console.log("Invalid ID");
-      return;
+    let input = prompt("Enter employee ID or name to remove:");
+
+    // If the input is a number, treat it as an ID
+    if (!isNaN(input)) {
+      let id = parseInt(input);
+      if (id > 0 && id <= this.employees.length) {
+        let removed = this.employees.splice(id - 1, 1);
+        console.log(`Removed: ${removed[0].name}`);
+      } else {
+        console.log("Invalid ID");
+      }
+    } else {
+      // Otherwise, treat it as a name
+      let index = this.employees.findIndex(
+        (e) => e.name.toLowerCase() === input.toLowerCase()
+      );
+      if (index !== -1) {
+        let removed = this.employees.splice(index, 1);
+        console.log(`Removed: ${removed[0].name}`);
+      } else {
+        console.log("Employee not found");
+      }
     }
-    let removed = this.employees.splice(id - 1, 1);
-    console.log(`Removed: ${removed[0].name}`);
+
     this.displayEmployees();
   }
 
